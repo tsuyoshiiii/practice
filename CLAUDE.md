@@ -16,6 +16,8 @@ This is a Git repository (default branch `main`). The only project is `todo/`, a
 
 ## Repository
 
-- Remote `origin`: https://github.com/tsuyoshiiii/practice (private), managed with the GitHub CLI (`gh`).
+- Remote `origin`: https://github.com/tsuyoshiiii/practice (public), managed with the GitHub CLI (`gh`). Everything committed here is publicly visible.
+- GitHub Pages: `.github/workflows/pages.yml` deploys only the `todo/` folder on pushes to `main` that touch `todo/**` (or via manual dispatch). Live at https://tsuyoshiiii.github.io/practice/.
+- `gh` is on the Windows PATH but not on the Git Bash PATH; run `gh` from PowerShell.
 - Commit identity is set locally for this repo only (GitHub noreply email), not globally.
 - Environment is Windows; Git may warn about LF→CRLF conversion, which is expected.
