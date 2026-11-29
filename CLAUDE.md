@@ -4,7 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-This is a Git repository (default branch `main`). The only project is `todo/`, a TODO app.
+This is a Git repository (default branch `main`) with two independent TODO apps: `todo/` (plain HTML/CSS/JS) and `todo-next/` (Next.js). Subfolders are tracked by this one repo — do not `git init` inside them.
+
+## todo-next/ (Next.js TODO app)
+
+- Next.js 16 (App Router, Turbopack, Cache Components enabled by default), React 19, TypeScript, Tailwind CSS v4. Read `todo-next/AGENTS.md`: this Next.js version differs from older ones, so check `todo-next/node_modules/next/dist/docs/` before using an API.
+- Commands (run in `todo-next/`): `npm run dev`, `npm run lint`, `npm run build`, `npm start`. There is no unit-test setup. Node.js and npm are on the Windows PATH (run them from PowerShell).
+- `src/lib/todo-store.ts` is a small external store over `localStorage` (key `todo-next.v1`), read with `useSyncExternalStore`. Its server snapshot is `null`, so the server HTML shows "読み込み中…" and the client fills in the list after hydration. This avoids hydration mismatches; keep any `localStorage` access inside this store.
+- `src/components/todo-app.tsx` is the single client component (`"use client"`); `src/app/page.tsx` stays a server component that renders it. The page is prerendered as static.
+- Design: warm "paper / ink / terracotta" palette. All colors are CSS variables in `src/app/globals.css` (with a dark-mode override) exposed to Tailwind as `bg-paper`, `bg-card`, `text-ink`, `text-ink-soft`, `text-muted`, `border-line`, `bg-accent`, `text-on-accent`, `text-danger`, etc. Use these tokens, not raw Tailwind colors. Fonts: Zen Kaku Gothic New (`font-sans`) and Shippori Mincho (`font-serif`, headings) via `next/font/google`.
+- The new-task input is a controlled input with `onSubmit`, not a React form `action`: the action's deferred form reset could wipe text typed right after pressing Enter.
+- In the inline edit field, Enter/Escape call `preventDefault()`: focus moves to the item's "編集" button on save, and without it the same Enter keypress re-opens the editor.
 
 ## todo/ (TODO app)
 
