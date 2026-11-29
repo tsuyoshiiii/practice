@@ -4,7 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-This is a Git repository (default branch `main`) with no source code yet, so there are no build, lint, or test commands and no architecture to describe. Add those sections here once a project exists.
+This is a Git repository (default branch `main`). The only project is `todo/`, a TODO app.
+
+## todo/ (TODO app)
+
+- Plain HTML/CSS/JavaScript with no dependencies and no build step: open `todo/index.html` in a browser to run it. There is no lint or test tooling (Node.js is not installed).
+- `index.html` holds the static markup; `app.js` (an IIFE, no modules so it works from `file://`) owns state and rendering; `style.css` holds the styles with color tokens on `:root` and a dark-mode override.
+- State is an array of `{ id, title, completed }` saved to `localStorage` under the key `todo-app.v1`. Every change goes through `commit()` (save, then full re-render via `render()`). The filter (all / active / completed) lives in the URL hash (`#/`, `#/active`, `#/completed`).
+- User text is inserted with `textContent` only — never `innerHTML`.
+- The inline edit field uses the class `edit-input`; the per-item buttons use `item-btn edit` / `item-btn delete`. Keep these distinct, since a shared class broke selectors before.
 
 ## Repository
 
