@@ -4,10 +4,18 @@ export type Todo = {
   id: string;
   title: string;
   completed: boolean;
+  /** 期限日（"YYYY-MM-DD"、端末のタイムゾーンの日付）。期限なしは null。 */
+  due: string | null;
 };
 
 const STORAGE_KEY = "todo-next.v1";
 export const MAX_TITLE_LENGTH = 200;
+
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+function normalizeDue(value: unknown): string | null {
+  return typeof value === "string" && DATE_PATTERN.test(value) ? value : null;
+}
 
 // null = まだ localStorage から読み込んでいない（サーバー描画中も null）
 let todos: Todo[] | null = null;
@@ -25,7 +33,12 @@ function load(): Todo[] {
           typeof t.id === "string" &&
           typeof t.title === "string",
       )
-      .map((t) => ({ id: t.id, title: t.title, completed: Boolean(t.completed) }));
+      .map((t) => ({
+        id: t.id,
+        title: t.title,
+        completed: Boolean(t.completed),
+        due: normalizeDue(t.due),
+      }));
   } catch {
     return [];
   }
@@ -86,10 +99,17 @@ function newId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 
-export function addTodo(title: string) {
+/** タスクを追加する。追加できたら true。 */
+export function addTodo(title: string, due: string | null = null): boolean {
   const trimmed = title.trim().slice(0, MAX_TITLE_LENGTH);
-  if (!trimmed) return;
-  update([...getSnapshot(), { id: newId(), title: trimmed, completed: false }]);
+  if (!trimmed) return false;
+  update([...getSnapshot(), { id: newId(), title: trimmed, completed: false, due: normalizeDue(due) }]);
+  return true;
+}
+
+/** 期限日を設定する。null または空文字で期限を外す。 */
+export function setTodoDue(id: string, due: string | null) {
+  update(getSnapshot().map((t) => (t.id === id ? { ...t, due: normalizeDue(due) } : t)));
 }
 
 export function toggleTodo(id: string) {

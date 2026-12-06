@@ -2,45 +2,47 @@
 
 /*
  * 色はすべてここで定義する。コンポーネントでは bg-paper / text-ink / text-accent などで使う。
- * 生成りの紙・墨・テラコッタをベースにした温かみのある配色。
+ * グレーを基調にしたモノトーン。アクセントは明るい表示ではグラファイト、暗い表示ではシルバー。
  */
 :root {
-  --paper: #f6f1e9;
-  --glow: #fbe6d2;
-  --card: #fffcf7;
-  --ink: #2a221c;
-  --ink-soft: #4a4038;
-  --muted: #766a5e;
-  --line: #e8dfd2;
-  --accent: #a9532f;
-  --accent-strong: #8f4425;
-  --accent-soft: #f3e4d8;
-  --on-accent: #fffaf4;
-  --danger: #b4382c;
-  --shadow: 0 1px 2px rgb(60 40 20 / 0.05), 0 12px 32px -16px rgb(60 40 20 / 0.22);
+  --paper: #e7e7e5;
+  --glow: #f6f6f4;
+  --card: #fafaf9;
+  --ink: #1c1c1e;
+  --ink-soft: #3c3c40;
+  --muted: #626266;
+  --line: #dadad8;
+  --accent: #2b2b2e;
+  --accent-strong: #0f0f11;
+  --accent-soft: #ededeb;
+  --on-accent: #f7f7f5;
+  --danger: #a3342c;
+  --shadow: 0 1px 1px rgb(20 20 24 / 0.04), 0 24px 48px -28px rgb(20 20 24 / 0.28);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1b1714;
-    --glow: #2b2019;
-    --card: #241f1b;
-    --ink: #efe7dc;
-    --ink-soft: #d6ccbf;
-    --muted: #9a8e81;
-    --line: #3a322b;
-    --accent: #e0895f;
-    --accent-strong: #eda07a;
-    --accent-soft: #3a2a21;
-    --on-accent: #1f1813;
-    --danger: #ef8a7a;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -20px rgb(0 0 0 / 0.7);
+    --paper: #121214;
+    --glow: #26262a;
+    --card: #1b1b1e;
+    --ink: #ececee;
+    --ink-soft: #c8c8cc;
+    --muted: #8e8e94;
+    --line: #2f2f33;
+    --accent: #d5d5d9;
+    --accent-strong: #f2f2f4;
+    --accent-soft: #29292d;
+    --on-accent: #141416;
+    --danger: #f2877c;
+    --shadow: 0 1px 1px rgb(0 0 0 / 0.4), 0 24px 56px -28px rgb(0 0 0 / 0.85);
   }
 }
 
 @theme inline {
   --font-sans: var(--font-zen-kaku), "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
   --font-serif: var(--font-shippori), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  /* 数字と欧文は細身のセリフ体、日本語は明朝体にフォールバック */
+  --font-display: var(--font-cormorant), var(--font-shippori), "Yu Mincho", serif;
 
   --color-paper: var(--paper);
   --color-card: var(--card);
